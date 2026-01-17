@@ -73,19 +73,9 @@ export default function App() {
   };
 
   const handleDelete = (id: string) => {
-    // 1. ถามยืนยันก่อนลบ
-    const isConfirmed = window.confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลรถคันนี้?');
-    
-    if (isConfirmed) {
-      // 2. ใช้ Functional Update เพื่อเลี่ยงปัญหาข้อมูลไม่อัปเดต
-      setRecords(prevRecords => {
-        const filtered = prevRecords.filter(r => r.id !== id);
-        
-        // 3. บันทึกลง LocalStorage ทันทีด้วยค่าใหม่
-        localStorage.setItem('tong_motor_records', JSON.stringify(filtered));
-        
-        return filtered;
-      });
+    if (confirm('คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลรถคันนี้?')) {
+      const filtered = records.filter(r => r.id !== id);
+      saveRecords(filtered);
     }
   };
   
@@ -185,11 +175,8 @@ export default function App() {
                 </button>
                 
                 <button 
-                  onClick={(e) => {
-                    e.stopPropagation(); // กันไม่ให้ไปกดโดนส่วนเปิด Modal แก้ไข
-                    handleDelete(record.id);
-                  }}                 
-                  className="bg-white/90 p-3 rounded-full shadow-lg text-red-600 hover:bg-red-50 z-20"
+                  onClick={() => handleDelete(record.id)}                 
+                  className="bg-white/90 p-3 rounded-full shadow-lg text-red-600 hover:bg-red-50"
                 >
                   <Trash2 size={24} />
                 </button>
